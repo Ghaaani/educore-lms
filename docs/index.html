@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>EduCore LMS</title>
+    <meta name="description" content="Fictional learners · Local demo" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <rect width="40" height="40" rx="12" fill="var(--accent)" />
+            <g
+              stroke="var(--contrast,#fff)"
+              fill="none"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M8 15L20 9L32 15L20 21Z M12 19V26Q20 33 28 26V19M32 15V24"
+              />
+            </g>
+          </svg>
+          EduCore LMS
+        </div>
+        <div class="actions">
+          <span class="badge">Learning lab</span
+          ><a href="https://github.com/Ghaaani/educore-lms">GitHub ↗</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="row hero">
+        <div>
+          <div class="eyebrow">
+            Module 01 &nbsp; / &nbsp; Design foundations
+          </div>
+          <h1>Visual storytelling</h1>
+        </div>
+        <div class="actions">
+          <select aria-label="Learner" id="who">
+            <option>Learner A</option>
+            <option>Learner B</option></select
+          ><button id="mode">Instructor view</button>
+        </div>
+      </div>
+      <div class="grid">
+        <aside class="stack">
+          <section class="card" id="summary">
+            <div class="row"><b>Module progress</b><b id="percent"></b></div>
+            <progress aria-label="Completion" id="bar"></progress
+            ><small id="counts"></small>
+          </section>
+          <div class="card" id="listCard">
+            <h2>Course outline</h2>
+            <div id="outline"></div>
+          </div>
+        </aside>
+        <section class="card" id="reader"></section>
+      </div>
+      <div class="actions mt">
+        <button id="report">↓ Progress report</button
+        ><button id="reset">Reset demo</button
+        ><small id="storage">Saved in this browser</small>
+      </div>
+    </main>
+    <footer>
+      <span>Fictional learners · Local demo</span
+      ><a href="https://github.com/Ghaaani/educore-lms/blob/main/README.fr.md"
+        >Guide en français ↗</a
+      >
+    </footer>
+    <div hidden id="toast" role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
