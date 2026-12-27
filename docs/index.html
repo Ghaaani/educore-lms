@@ -4,78 +4,74 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <title>EduCore LMS</title>
-    <meta name="description" content="Fictional learners · Local demo" />
+    <title>EduCore · Visual storytelling</title>
+    <meta
+      name="description"
+      content="A short visual design course with diagrams you can change, a quiz with hints, progress per learner and an instructor view."
+    />
+    <meta property="og:title" content="EduCore · Visual storytelling" />
+    <meta
+      property="og:description"
+      content="A short visual design course with diagrams you can change, a quiz with hints and progress per learner."
+    />
+    <meta
+      property="og:image"
+      content="https://ghaaani.github.io/educore-lms/preview.webp"
+    />
+    <meta name="theme-color" content="#12372d" />
+    <link rel="icon" href="mark.svg" />
+    <link
+      rel="preload"
+      href="fonts/source-serif-4-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="app.css" />
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="brand">
-          <svg aria-hidden="true" viewBox="0 0 40 40">
-            <rect width="40" height="40" rx="12" fill="var(--accent)" />
-            <g
-              stroke="var(--contrast,#fff)"
-              fill="none"
-              stroke-width="2.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M8 15L20 9L32 15L20 21Z M12 19V26Q20 33 28 26V19M32 15V24"
-              />
-            </g>
-          </svg>
-          EduCore LMS
+    <a class="skip" href="#reader">Skip to the lesson</a>
+    <header class="side">
+      <div class="brand">
+        <img src="mark.svg" width="30" height="30" alt="" />EduCore
+      </div>
+      <button id="menu" aria-expanded="false" aria-controls="course">
+        Lessons
+      </button>
+      <div class="module">
+        <h1>Visual storytelling</h1>
+        <p id="counts" role="status"></p>
+        <div class="score"><b id="percent"></b><span id="track"></span></div>
+      </div>
+      <div id="course">
+        <nav id="outline" aria-label="Course outline"></nav>
+        <div class="tools">
+          <button id="report">Download progress report</button>
+          <button id="reset">Reset demo</button>
+          <a href="https://github.com/Ghaaani/educore-lms">Code on GitHub</a>
+          <a href="https://github.com/Ghaaani/educore-lms/blob/main/README.fr.md"
+            >Guide en français</a
+          >
+          <p id="storage">Fictional learners. Saved in this browser.</p>
         </div>
-        <div class="actions">
-          <span class="badge">Learning lab</span
-          ><a href="https://github.com/Ghaaani/educore-lms">GitHub ↗</a>
-        </div>
-      </nav>
+      </div>
     </header>
     <main>
-      <div class="row hero">
-        <div>
-          <div class="eyebrow">
-            Module 01 &nbsp; / &nbsp; Design foundations
-          </div>
-          <h1>Visual storytelling</h1>
-        </div>
-        <div class="actions">
-          <select aria-label="Learner" id="who">
-            <option>Learner A</option>
-            <option>Learner B</option></select
-          ><button id="mode">Instructor view</button>
-        </div>
+      <div class="views" role="group" aria-label="View the course as">
+        <button data-view="0">Learner A</button
+        ><button data-view="1">Learner B</button
+        ><button data-view="teacher">Instructor</button>
       </div>
-      <div class="grid">
-        <aside class="stack">
-          <section class="card" id="summary">
-            <div class="row"><b>Module progress</b><b id="percent"></b></div>
-            <progress aria-label="Completion" id="bar"></progress
-            ><small id="counts"></small>
-          </section>
-          <div class="card" id="listCard">
-            <h2>Course outline</h2>
-            <div id="outline"></div>
-          </div>
-        </aside>
-        <section class="card" id="reader"></section>
-      </div>
-      <div class="actions mt">
-        <button id="report">↓ Progress report</button
-        ><button id="reset">Reset demo</button
-        ><small id="storage">Saved in this browser</small>
-      </div>
+      <article id="reader" tabindex="-1"></article>
     </main>
-    <footer>
-      <span>Fictional learners · Local demo</span
-      ><a href="https://github.com/Ghaaani/educore-lms/blob/main/README.fr.md"
-        >Guide en français ↗</a
-      >
-    </footer>
-    <div hidden id="toast" role="status"></div>
+    <div id="toast" role="status" hidden></div>
+    <noscript
+      ><p class="noscript">
+        EduCore keeps lessons and progress in your browser, so it needs
+        JavaScript. Turn it on, or read the
+        <a href="https://github.com/Ghaaani/educore-lms">guide on GitHub</a>.
+      </p></noscript
+    >
     <script type="module" src="app.js"></script>
   </body>
 </html>

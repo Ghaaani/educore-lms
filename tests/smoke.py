@@ -26,6 +26,8 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8080/")
     assert text("#percent") == "20%"
+    click('[data-dot="4"]')
+    assert page.get_attribute('[data-dot="4"]', "aria-pressed") == "true"
     click("#done")
     assert text("#percent") == "40%"
     click('[data-id="4"]')
@@ -34,15 +36,15 @@ with sync_playwright() as pw:
     click('[data-ans="1"]')
     click('[data-ans="0"]')
     assert text("#percent") == "60%"
-    click("#mode")
+    click('[data-view="teacher"]')
     page.fill("#title", "Exercise")
     page.fill("#body", "Arrange three elements.")
     click("#add button")
+    click('[data-view="0"]')
     assert text("#percent") == "50%"
-    page.select_option("#who", label="Learner B")
+    click('[data-view="1"]')
     assert text("#percent") == "0%"
     page.reload()
-    page.select_option("#who", label="Learner A")
     assert text("#percent") == "50%"
     download("#report")
     page.set_viewport_size({"width": 385, "height": 840})
