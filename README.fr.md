@@ -4,14 +4,14 @@
 
 Un cours de design visuel à explorer sous deux angles. Les apprenants parcourent des leçons illustrées et répondent à un quiz. Le formateur suit leur progression et ajoute des lectures au module publié.
 
-![EduCore LMS — aperçu sur ordinateur](preview.webp)
+![EduCore LMS — aperçu sur ordinateur](docs/preview.webp)
 
 ## Prise en main rapide
 
-1. Sélectionnez **Learner A**, puis **Mark complete** dans la leçon sur le point focal. La progression passe de 20 % à 40 %.
+1. Avec **Learner A**, déplacez le curseur et touchez les points pour changer le point focal, puis sélectionnez **Mark complete**. La progression passe de 20 % à 40 %.
 2. Ouvrez **Knowledge check**. Une mauvaise réponse déclenche un indice. Répondez correctement aux deux questions pour valider le quiz.
-3. Dans **Instructor view**, saisissez le titre et le texte d’une nouvelle lecture. Publiez-la localement puis observez le changement de pourcentage.
-4. Choisissez **Learner B** pour vérifier que le suivi est indépendant. **Progress report** exporte les deux affectations en JSON.
+3. Dans l’onglet **Instructor**, saisissez le titre et le texte d’une nouvelle lecture. Choisissez **Publish in this demo** puis observez le changement de pourcentage dans le tableau de la classe.
+4. Choisissez **Learner B** pour vérifier que le suivi est indépendant. **Download progress report** exporte les deux affectations en JSON.
 
 ## Fonctionnement
 

@@ -4,14 +4,14 @@
 
 A short visual design course with two perspectives. Learners read illustrated lessons and answer questions. Instructors see progress and can add readings to a published module.
 
-![EduCore LMS — desktop preview](preview.webp)
+![EduCore LMS — desktop preview](docs/preview.webp)
 
 ## Try it in a minute
 
-1. As **Learner A**, select **Mark complete** on the focal point lesson. Completion rises from 20% to 40%.
+1. As **Learner A**, move the slider and press the dots to see the focal point change, then select **Mark complete**. Completion rises from 20% to 40%.
 2. Open **Knowledge check** and try a wrong answer to see a hint. Answer both questions correctly to receive credit.
-3. In **Instructor view**, give a practice reading a title and body, then publish locally. Check the new denominator.
-4. Switch to **Learner B** to see independent progress. Download **Progress report** for a JSON snapshot of both assignments.
+3. In the **Instructor** tab, give a practice reading a title and body, then choose **Publish in this demo**. Check the new denominator in the class table.
+4. Switch to **Learner B** to see independent progress. **Download progress report** saves a JSON snapshot of both assignments.
 
 ## How it works
 
