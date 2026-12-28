@@ -332,7 +332,10 @@ main {
   font-size: 15px;
 }
 .title {
-  font: 500 clamp(34px, 4.3vw, 58px) / 1.06 "Source Serif", Georgia, serif;
+  font:
+    500 clamp(34px, 4.3vw, 58px) / 1.06 "Source Serif",
+    Georgia,
+    serif;
   letter-spacing: -0.025em;
   margin: 6px 0 26px;
   overflow-wrap: anywhere;
@@ -355,6 +358,43 @@ main {
     r 0.25s var(--ease),
     cx 0.25s var(--ease),
     fill 0.2s;
+}
+/* from one lesson to the next, the same dots walk to their new places */
+.board .travel circle {
+  transition:
+    r 0.6s var(--ease),
+    cx 0.6s var(--ease),
+    cy 0.6s var(--ease),
+    opacity 0.4s,
+    fill 0.4s;
+}
+.board.plain {
+  padding-block: 12px;
+}
+.board.plain svg {
+  max-width: 540px;
+  margin: 0 auto;
+}
+.does {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.does button {
+  min-height: 40px;
+  border-color: #5d8a79;
+  background: none;
+  color: var(--chalk);
+}
+@media (hover: hover) {
+  .does button:hover:not(:disabled) {
+    border-color: var(--lime);
+    background: var(--board-2);
+  }
+}
+.board :focus-visible {
+  outline-color: var(--coral);
 }
 .board .move {
   cursor: pointer;
@@ -423,7 +463,10 @@ input[type="range"]::-moz-range-thumb {
 .text {
   max-width: 64ch;
   margin-top: 28px;
-  font: 400 19px/1.65 "Source Serif", Georgia, serif;
+  font:
+    400 19px/1.65 "Source Serif",
+    Georgia,
+    serif;
 }
 .text p {
   white-space: pre-line;
@@ -641,6 +684,15 @@ h3 {
   padding: 24px;
 }
 
+@media (max-width: 1240px) {
+  .board figcaption {
+    grid-template-columns: auto 1fr;
+  }
+  .board figcaption p {
+    grid-column: 1/-1;
+    min-height: 1.6em;
+  }
+}
 @media (max-width: 940px) {
   body {
     display: block;
@@ -705,6 +757,12 @@ h3 {
   .board figcaption {
     grid-template-columns: 1fr;
     gap: 2px;
+  }
+  .board figcaption p {
+    min-height: 3em;
+  }
+  .board .does {
+    margin: 6px 0 8px;
   }
   .text {
     font-size: 18px;

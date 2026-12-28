@@ -149,7 +149,8 @@ function toast(message, undo) {
   timer = setTimeout(() => (box.hidden = true), undo ? 7000 : 3000);
 }
 
-/* ---------- the board: twelve by three dots that show each principle ---------- */
+/* ---------- the board: the same 36 dots teach the whole course ----------
+   They travel from one lesson to the next, spell the quiz, and end as a result. */
 const LIME = "#cdeaa1";
 const CORAL = "#ff9d6c";
 const COLS = 12;
@@ -191,6 +192,7 @@ const boards = [
     min: 1,
     max: 6,
     value: 3,
+    beat: true,
     dot: (x, y, v) => ({ r: v === 1 ? 14 : 8 + ((x % v) / (v - 1)) * 13 }),
     say: (v) =>
       v === 1
@@ -216,27 +218,102 @@ const boards = [
           : "Four clear groups, made only with space.",
   },
 ];
-function drawBoard(i) {
+// Shapes for the quiz, on a grid of small dots. Dots that are not needed wait at the bottom.
+const SHAPES = {
+  ask: [".###.", "#...#", "....#", "...#.", "..#..", ".....", "..#.."],
+  tick: ["......#", ".....#.", "....#..", "#..#...", ".##...."],
+  full: [
+    ".#..###.###",
+    "##..#.#.#.#",
+    ".#..#.#.#.#",
+    ".#..#.#.#.#",
+    "###.###.###",
+  ],
+};
+function spell(name) {
+  const rows = SHAPES[name];
+  const gap = 22;
+  const left = 337.5 - ((rows[0].length - 1) * gap) / 2;
+  const top = 84 - ((rows.length - 1) * gap) / 2;
+  const list = rows.flatMap((row, y) =>
+    [...row].flatMap((c, x) =>
+      c === "#"
+        ? [{ cx: left + x * gap, cy: top + y * gap, r: 9.5, fill: LIME, o: 1 }]
+        : [],
+    ),
+  );
+  if (name === "ask") list.at(-1).fill = CORAL;
+  const rest = COLS * ROWS - list.length;
+  for (let k = 0; k < rest; k++)
+    list.push({
+      cx: 337.5 + (k - (rest - 1) / 2) * 16,
+      cy: 180,
+      r: 3,
+      fill: LIME,
+      o: 0.45,
+    });
+  return list;
+}
+const spots = (b) =>
+  Array.from({ length: COLS * ROWS }, (_, n) => {
+    const x = n % COLS;
+    const y = Math.floor(n / COLS);
+    const d = b.dot(x, y, b.value, b.focus);
+    return {
+      cx: d.cx ?? 35 + x * 55,
+      cy: 40 + y * 56,
+      r: d.r,
+      fill: d.fill || LIME,
+      o: d.o ?? 1,
+    };
+  });
+const place = (el, d) => {
+  el.setAttribute("cx", d.cx.toFixed(1));
+  el.setAttribute("cy", d.cy.toFixed(1));
+  el.setAttribute("r", d.r.toFixed(1));
+  el.setAttribute("fill", d.fill);
+  el.setAttribute("opacity", d.o.toFixed(2));
+};
+let last = null; // where the dots were on the page before this one
+function setDots(list, travel) {
+  const box = $("dots");
+  if (!box.firstChild) {
+    box.innerHTML = list.map(() => "<circle/>").join("");
+    const from = last || list;
+    [...box.children].forEach((el, n) => place(el, from[n]));
+    if (travel && last) box.getBoundingClientRect(); // start from the old places
+  }
+  box.classList.toggle("travel", !!travel);
+  [...box.children].forEach((el, n) => {
+    el.style.transitionDelay = travel ? (n % COLS) * 14 + "ms" : "";
+    place(el, list[n]);
+  });
+  last = list;
+}
+function drawBoard(i, travel) {
   const b = boards[i];
-  let dots = "";
-  for (let y = 0; y < ROWS; y++)
-    for (let x = 0; x < COLS; x++) {
-      const d = b.dot(x, y, b.value, b.focus);
-      const n = y * COLS + x;
-      const cx = (d.cx ?? 35 + x * 55).toFixed(1);
-      const move =
-        "focus" in b
-          ? ` data-dot="${n}" class="move" tabindex="${n === b.focus ? 0 : -1}" role="button" aria-pressed="${n === b.focus}" aria-label="Row ${y + 1}, dot ${x + 1}"`
-          : "";
-      dots += `<circle${move} cx="${cx}" cy="${40 + y * 56}" r="${d.r.toFixed(1)}" fill="${d.fill || LIME}" opacity="${(d.o ?? 1).toFixed(2)}"/>`;
-    }
-  $("dots").innerHTML = dots;
+  setDots(spots(b), travel);
+  if ("focus" in b)
+    [...$("dots").children].forEach((el, n) => {
+      const on = n === b.focus;
+      el.dataset.dot = n;
+      el.classList.add("move");
+      el.setAttribute("tabindex", on ? 0 : -1);
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-pressed", on);
+      el.setAttribute(
+        "aria-label",
+        `Row ${Math.floor(n / COLS) + 1}, dot ${(n % COLS) + 1}`,
+      );
+    });
   $("dots").setAttribute("aria-label", b.say(b.value));
   $("said").textContent = b.say(b.value);
 }
 function wireBoard(i) {
   const b = boards[i];
-  drawBoard(i);
+  drawBoard(i, true);
+  $("keep").onclick = () => savePicture(i);
+  if ($("hear")) $("hear").onclick = () => hear(b);
   $("dial").oninput = (e) => {
     b.value = +e.target.value;
     drawBoard(i);
@@ -263,6 +340,78 @@ function wireBoard(i) {
     const n = b.focus + step;
     if (count(n, COLS * ROWS)) move(n);
   };
+}
+
+/* ---------- hear the rhythm: a bigger dot is a lower, stronger beat ---------- */
+let audio;
+let beat;
+function hear(b) {
+  clearInterval(beat);
+  try {
+    audio ??= new AudioContext();
+    audio.resume();
+  } catch {}
+  const dots = [...$("dots").children];
+  let x = 0;
+  const tick = () => {
+    if (!dots[0].isConnected || x === COLS) return clearInterval(beat);
+    const { r } = b.dot(x, 0, b.value);
+    for (let y = 0; y < ROWS; y++)
+      dots[y * COLS + x].animate?.(
+        [{ fill: "#fff" }, { fill: CORAL, offset: 0.25 }, { fill: LIME }],
+        { duration: 420 },
+      );
+    if (audio) {
+      const t = audio.currentTime;
+      const o = audio.createOscillator();
+      const g = audio.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(620 - r * 20, t);
+      o.frequency.exponentialRampToValueAtTime(320 - r * 10, t + 0.12);
+      g.gain.setValueAtTime((r / 21) ** 2 * 0.4 + 0.02, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      o.connect(g).connect(audio.destination);
+      o.start(t);
+      o.stop(t + 0.22);
+    }
+    x++;
+  };
+  tick();
+  beat = setInterval(tick, 230);
+}
+
+/* ---------- something to keep: the board as a picture for a slide ---------- */
+async function savePicture(i) {
+  const b = boards[i];
+  const c = document.createElement("canvas");
+  c.width = 1600;
+  c.height = 900;
+  const x = c.getContext("2d");
+  x.fillStyle = "#12372d";
+  x.fillRect(0, 0, 1600, 900);
+  x.fillStyle = "#f2f8ee";
+  x.font = '500 92px "Source Serif", Georgia, serif';
+  x.fillText(state.resources[i].title, 96, 180, 1400);
+  const k = 1408 / 675;
+  for (const d of spots(b)) {
+    x.globalAlpha = d.o;
+    x.fillStyle = d.fill;
+    x.beginPath();
+    x.arc(96 + d.cx * k, 256 + d.cy * k, d.r * k, 0, 7);
+    x.fill();
+  }
+  x.globalAlpha = 1;
+  x.fillStyle = "#b4cfc3";
+  x.font = '500 34px "Instrument Sans", sans-serif';
+  x.fillText(b.say(b.value).split(" Press ")[0], 96, 780, 1408);
+  const file = await new Promise((ok) => c.toBlob(ok, "image/png"));
+  const url = URL.createObjectURL(file);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `educore-${state.resources[i].title.toLowerCase().replaceAll(" ", "-")}.png`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  toast("Picture saved, ready for a slide");
 }
 
 /* ---------- drawing the page ---------- */
@@ -316,8 +465,10 @@ function lesson(p, i) {
     <h2 class="title">${esc(r.title)}</h2>` +
     (board
       ? `<figure class="board"><svg id="dots" viewBox="0 0 675 192" role="${"focus" in board ? "group" : "img"}"></svg>
-        <figcaption><label for="dial">${board.label}</label><input id="dial" type="range" min="${board.min}" max="${board.max}" value="${board.value}"><p id="said" role="status"></p></figcaption></figure>`
-      : "") +
+        <figcaption><label for="dial">${board.label}</label><input id="dial" type="range" min="${board.min}" max="${board.max}" value="${board.value}"><p id="said" role="status"></p><div class="does">${board.beat ? '<button id="hear">Hear the rhythm</button>' : ""}<button id="keep">Save as a picture</button></div></figcaption></figure>`
+      : r.quiz
+        ? `<figure class="board plain"><svg id="dots" viewBox="0 0 675 192" aria-hidden="true"></svg></figure>`
+        : "") +
     `<div class="text">${paragraphs(r.body)}</div><div id="activity"></div>
     <div class="steps"><button id="prev" ${i ? "" : "disabled"}>Previous</button><span>${
       r.quiz
@@ -342,6 +493,7 @@ function lesson(p, i) {
 function quiz(p, i) {
   const n = p.answers.length;
   const q = QUIZ[n];
+  setDots(spell(score(p) === 100 ? "full" : q ? "ask" : "tick"), true);
   if (!q) {
     $("activity").innerHTML =
       `<div class="result"><b>2 / 2 correct</b><p>It took ${p.attempts} ${p.attempts === 1 ? "try" : "tries"}. The result is in the progress report.</p></div>`;
@@ -391,7 +543,9 @@ function instructor() {
         (r, i) =>
           `<th scope="col" title="${esc(r.title)}"><span class="sr">${esc(r.title)}</span><span aria-hidden="true">${i + 1}</span></th>`,
       )
-      .join("")}<th scope="col">Quiz</th><th scope="col">Done</th></tr></thead><tbody>${state.people
+      .join(
+        "",
+      )}<th scope="col">Quiz</th><th scope="col">Done</th></tr></thead><tbody>${state.people
       .map(
         (p, j) =>
           `<tr><th scope="row">Learner ${LETTERS[j]}</th>${state.resources
