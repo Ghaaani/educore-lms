@@ -6,9 +6,18 @@ A short visual design course with two perspectives. Learners read illustrated le
 
 ![EduCore LMS — desktop preview](docs/preview.webp)
 
+## Built with
+
+- **Languages:** HTML, CSS and JavaScript for the app, Python for the browser test
+- **In the browser:** ES modules, SVG, Canvas for the picture export, Web Audio, `localStorage` and JSON export
+- **Testing and hosting:** Playwright and GitHub Pages
+- **Skills shown:** interactive illustration, motion design, course and progress modelling, responsive layout
+
+No framework and no build step.
+
 ## Try it in a minute
 
-1. As **Learner A**, move the slider and press the dots to see the focal point change, then select **Mark complete**. Completion rises from 20% to 40%.
+1. As **Learner A**, move the slider and press the dots to see the focal point change, then select **Mark complete**. Completion rises from 20% to 40%. The same dots travel from lesson to lesson. **Hear the rhythm** plays the pattern lesson, and **Save as a picture** keeps any illustration as a PNG.
 2. Open **Knowledge check** and try a wrong answer to see a hint. Answer both questions correctly to receive credit.
 3. In the **Instructor** tab, give a practice reading a title and body, then choose **Publish in this demo**. Check the new denominator in the class table.
 4. Switch to **Learner B** to see independent progress. **Download progress report** saves a JSON snapshot of both assignments.

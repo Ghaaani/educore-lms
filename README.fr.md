@@ -6,9 +6,18 @@ Un cours de design visuel à explorer sous deux angles. Les apprenants parcouren
 
 ![EduCore LMS — aperçu sur ordinateur](docs/preview.webp)
 
+## Réalisé avec
+
+- **Langages :** HTML, CSS et JavaScript pour l’application, Python pour le test navigateur
+- **Dans le navigateur :** modules ES, SVG, Canvas pour l’export d’image, Web Audio, `localStorage` et export JSON
+- **Tests et hébergement :** Playwright et GitHub Pages
+- **Compétences :** illustration interactive, animation, modélisation d’un cours et de la progression, mise en page adaptative
+
+Sans framework ni compilation.
+
 ## Prise en main rapide
 
-1. Avec **Learner A**, déplacez le curseur et touchez les points pour changer le point focal, puis sélectionnez **Mark complete**. La progression passe de 20 % à 40 %.
+1. Avec **Learner A**, déplacez le curseur et touchez les points pour changer le point focal, puis sélectionnez **Mark complete**. La progression passe de 20 % à 40 %. Les mêmes points voyagent d’une leçon à l’autre. **Hear the rhythm** fait entendre la leçon sur le rythme et **Save as a picture** enregistre l’illustration en PNG.
 2. Ouvrez **Knowledge check**. Une mauvaise réponse déclenche un indice. Répondez correctement aux deux questions pour valider le quiz.
 3. Dans l’onglet **Instructor**, saisissez le titre et le texte d’une nouvelle lecture. Choisissez **Publish in this demo** puis observez le changement de pourcentage dans le tableau de la classe.
 4. Choisissez **Learner B** pour vérifier que le suivi est indépendant. **Download progress report** exporte les deux affectations en JSON.
